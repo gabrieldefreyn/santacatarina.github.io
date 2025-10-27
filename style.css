@@ -1,0 +1,518 @@
+/* Definindo as cores baseadas no logo */
+:root {
+    --primary-orange: #EB6B24; /* Laranja principal do logo */
+    --dark-bg: #1C1C1C;      /* Fundo escuro (preto/cinza) */
+    --light-text: #FFFFFF;     /* Texto branco */
+    --accent-gold: #D4A017;     /* Dourado do bico da águia */
+    --card-bg: #2A2A2A;       /* Fundo um pouco mais claro para os cards */
+}
+
+/* Reset básico e fontes */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--dark-bg);
+    color: var(--light-text);
+    line-height: 1.6;
+}
+
+/* Cabeçalho */
+header {
+    background-color: #111;
+    padding: 20px;
+    text-align: center;
+    border-bottom: 4px solid var(--primary-orange);
+}
+
+header .logo {
+    max-width: 150px;
+    margin-bottom: 10px;
+}
+
+header h1 {
+    color: var(--primary-orange);
+    font-size: 2.5em;
+    margin-bottom: 5px;
+}
+
+header p {
+    font-size: 1.1em;
+    color: #ccc;
+}
+
+/* Navegação */
+nav {
+    background-color: var(--primary-orange);
+    padding: 10px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    color: var(--light-text);
+    text-decoration: none;
+    padding: 10px 20px;
+    font-weight: bold;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease;
+}
+
+nav a:hover {
+    background-color: var(--accent-gold);
+    color: var(--dark-bg);
+}
+
+/* Conteúdo Principal */
+main {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+section {
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: var(--primary-orange);
+    border-bottom: 2px solid var(--accent-gold);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+/* Lista de Jogos */
+.game-list {
+    display: grid;
+    gap: 15px;
+}
+
+.game-card {
+    background-color: var(--card-bg);
+    border: 1px solid #444;
+    padding: 20px;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden; /* Para o status */
+}
+
+.game-card .status {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 0.8em;
+    font-weight: bold;
+    padding: 4px 8px;
+    border-radius: 4px;
+    color: var(--light-text);
+}
+
+.status.fim { background-color: #555; }
+.status.tbd { background-color: var(--accent-gold); color: var(--dark-bg); }
+.status.live { 
+    background-color: #D32F2F; /* Vermelho */
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.6; }
+    100% { opacity: 1; }
+}
+
+.game-card .date {
+    font-size: 0.9em;
+    color: #bbb;
+    margin-bottom: 15px;
+    display: block;
+}
+
+.match-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    font-weight: bold;
+}
+
+.match-info .score {
+    flex: 0.5;
+    text-align: center;
+    color: var(--accent-gold);
+    font-size: 2.2em;
+    margin-top: 10px;
+}
+
+.scorers {
+    font-size: 0.95em;
+    font-style: italic;
+    margin-top: 20px;
+    color: #ddd;
+    text-align: center;
+}
+
+/* Estilos para os Logos */
+.team-logo-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.team-logo {
+    max-width: 50px;
+    max-height: 50px;
+    margin-bottom: 8px;
+}
+
+.team {
+    font-size: 1.1em;
+    line-height: 1.3;
+}
+
+.team.home {
+    color: var(--primary-orange); 
+    font-weight: bold;
+}
+
+.team.away {
+    color: var(--light-text);
+}
+
+/* Tabela de Histórico */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid #555;
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--primary-orange);
+    color: var(--dark-bg);
+    font-size: 1.1em;
+}
+
+tr:nth-child(even) {
+    background-color: var(--card-bg);
+}
+
+/* Seção Sobre */
+.about-card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.about-card p {
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+/* Rodapé */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 20px;
+    border-top: 1px solid #333;
+    font-size: 0.9em;
+    color: #888;
+}
+
+
+/* ================================== */
+/* ====== ESTILOS (NOTÍCIAS) ====== */
+/* ================================== */
+.news-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.news-card {
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    padding: 20px;
+    border-left: 4px solid var(--primary-orange); 
+    display: flex;
+    flex-direction: column;
+}
+
+.news-date {
+    font-size: 0.85em;
+    color: #bbb;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.news-card h3 {
+    color: var(--primary-orange);
+    margin-bottom: 10px;
+    font-size: 1.3em;
+}
+
+.news-card p {
+    color: #ddd;
+    margin-bottom: 15px;
+    flex-grow: 1;
+}
+
+.read-more {
+    text-decoration: none;
+    color: var(--accent-gold);
+    font-weight: bold;
+    transition: color 0.3s ease;
+    align-self: flex-start;
+}
+
+.read-more:hover {
+    color: var(--light-text);
+}
+
+
+/* ================================== */
+/* ====== ESTILOS (ELENCO) ====== */
+/* ================================== */
+.elenco-info {
+    font-style: italic;
+    color: #bbb;
+    margin-bottom: 20px;
+}
+
+.squad-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.position-group h3 {
+    color: var(--accent-gold);
+    border-bottom: 1px solid #444;
+    padding-bottom: 5px;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+}
+
+.player-list-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+}
+
+.player-name-card {
+    background-color: var(--card-bg);
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-size: 1em;
+    font-weight: normal;
+    transition: background-color 0.2s ease;
+    border: 1px solid #333;
+}
+
+.player-name-card:hover {
+    background-color: #353535;
+}
+
+/* Destaque para jogadores que marcaram gols */
+.player-name-card.highlighted {
+    background-color: #38291f;
+    border: 1px solid var(--primary-orange);
+    color: var(--light-text);
+    font-weight: bold;
+}
+
+.player-name-card.highlighted strong {
+    color: var(--primary-orange);
+}
+
+/* ================================== */
+/* ====== ESTILOS (PÁGINA DE NOTÍCIAS pag002.html) ====== */
+/* ================================== */
+
+.full-news-article {
+    background-color: var(--card-bg);
+    padding: 30px;
+    border-radius: 8px;
+    margin-bottom: 30px;
+    border-left: 5px solid var(--primary-orange);
+}
+
+.full-news-article h3 {
+    color: var(--primary-orange);
+    font-size: 1.8em;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #444;
+    padding-bottom: 5px;
+}
+
+.full-news-article p {
+    color: #ddd;
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    line-height: 1.7;
+}
+
+.full-news-article strong {
+    color: var(--accent-gold);
+}
+
+.separator {
+    border: 0;
+    height: 1px;
+    background-image: linear-gradient(to right, transparent, #444, transparent);
+    margin: 40px 0;
+}
+
+.return-link {
+    display: inline-block;
+    margin-top: 20px;
+    text-decoration: none;
+    color: var(--light-text);
+    background-color: #333;
+    padding: 10px 15px;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.return-link:hover {
+    background-color: var(--primary-orange);
+    color: var(--dark-bg);
+}
+
+/* ================================================= */
+/* ============== MEDIA QUERIES (RESPONSIVIDADE) ============== */
+/* ================================================= */
+
+@media (max-width: 768px) {
+    /* Ajustes Gerais para Tablets e Celulares */
+    header h1 {
+        font-size: 2em;
+    }
+
+    /* Navegação */
+    nav {
+        /* Permite que o menu quebre a linha se a tela for muito estreita */
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 5px;
+    }
+
+    nav a {
+        /* Reduz o padding e a fonte dos links */
+        padding: 8px 10px;
+        font-size: 0.9em;
+        margin: 5px 2px; /* Adiciona uma pequena margem para não grudarem */
+    }
+
+    /* Seções e Títulos */
+    h2 {
+        font-size: 1.6em;
+        text-align: center;
+    }
+    
+    /* Notícias */
+    /* Em telas pequenas, as notícias naturalmente passarão a uma coluna, 
+       mas vamos garantir um padding melhor */
+    .news-container {
+        grid-template-columns: 1fr; /* Força uma única coluna */
+    }
+    
+    /* Jogos */
+    .game-card {
+        padding: 15px;
+    }
+
+    .match-info {
+        /* Altera a direção para empilhar o placar no centro */
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .team-logo-wrapper {
+        margin-bottom: 10px; /* Espaço entre o logo e o placar centralizado */
+    }
+
+    .match-info .score {
+        font-size: 2em;
+        margin: 10px 0; /* Mais espaço vertical */
+    }
+
+    .team-logo {
+        max-width: 40px; /* Reduz o tamanho do logo no celular */
+        max-height: 40px;
+    }
+
+    /* Tabela de Histórico */
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+    
+    /* Oculta o cabeçalho (th) visualmente, mas mantém acessível */
+    thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+    
+    /* Estiliza cada linha (tr) */
+    tr {
+        border: 1px solid #555;
+        margin-bottom: 10px;
+        border-radius: 5px;
+    }
+    
+    /* Estiliza cada célula (td) para mostrar a label */
+    td {
+        border: none;
+        position: relative;
+        padding-left: 50%; /* Espaço para o pseudo-elemento */
+        text-align: right;
+    }
+    
+    /* Adiciona a Label (cabeçalho da coluna) antes do conteúdo real */
+    td:before {
+        content: attr(data-label); /* Usa o atributo data-label (que precisa ser adicionado no HTML) */
+        position: absolute;
+        left: 6px;
+        width: 45%;
+        padding-right: 10px;
+        white-space: nowrap;
+        text-align: left;
+        font-weight: bold;
+        color: var(--primary-orange);
+    }
+    
+    /* Elenco */
+    .player-list-grid {
+        /* Reduz as colunas para o celular */
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    }
+
+    .player-name-card {
+        font-size: 0.9em;
+        text-align: center;
+    }
+
+    /* Notícias Detalhe (pag002.html) */
+    .full-news-article {
+        padding: 20px;
+    }
+
+    .full-news-article h3 {
+        font-size: 1.4em;
+    }
+}
